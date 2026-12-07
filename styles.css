@@ -110,14 +110,15 @@ ul, ol { list-style: none; }
 
 /* ---------- Preview notice ---------- */
 .preview-note {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 1.5rem;
   background: var(--g-footer); color: var(--on-dark-2); font-size: 0.9375rem; line-height: 1.4;
   text-align: center; padding: 0.6rem var(--gutter);
 }
-.preview-note button {
+.preview-note button, .preview-note a {
   border: 0; background: none; padding: 0; cursor: pointer; color: var(--on-dark); font-weight: 500;
   text-decoration: underline; text-decoration-color: var(--rani-soft); text-underline-offset: 0.25em;
 }
-.preview-note button:hover { color: var(--rani-soft); }
+.preview-note button:hover, .preview-note a:hover { color: var(--rani-soft); }
 .icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Header ---------- */

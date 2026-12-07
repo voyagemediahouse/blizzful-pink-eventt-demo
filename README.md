@@ -1,7 +1,7 @@
 # Blizzful Pink Eventt, concept redesign (demo)
 
 Static demo: `index.html`, `styles.css`, `app.js`, plus `img/` (WebP photos, logo, favicon).
-`report.html` is the review of the current site. Delete it before publishing if it should stay private.
+`report.html` is the review of the current site, linked from the demo notice at the top of the page ("Review of your current site").
 
 ## Demo behaviour
 - Every call, email, Instagram link and the enquiry form opens the "Preview mode" dialog
