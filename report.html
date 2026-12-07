@@ -24,7 +24,6 @@
     tbody tr:last-child td { border-bottom: 0; }
     td small { display: block; color: var(--ink-2); font-size: 0.9375rem; margin-top: 0.2rem; }
     .bad { color: var(--accent-text); font-weight: 700; }
-    .ok { color: var(--brand-ink); font-weight: 700; }
     .issues { display: grid; gap: 0; max-width: 78ch; }
     .issues li { border-top: 1px solid var(--line); padding-block: 1rem; }
     .issues strong { display: block; font-weight: 700; }
@@ -47,41 +46,39 @@
     </header>
 
     <h2>Speed: measured against Google's standards</h2>
-    <p>Google ranks sites partly on Core Web Vitals and judges the mobile version first. "Good" thresholds come from Google's own documentation. Current-site figures are from a first visit on a fast desktop connection; the new figures are from the preview build.</p>
+    <p>Google ranks sites partly on Core Web Vitals and judges the mobile version first. "Good" thresholds come from Google's own documentation. Figures are from a first visit on a fast desktop connection.</p>
     <div class="table-scroll">
       <table>
-        <thead><tr><th>Check</th><th>Google / industry standard</th><th>Current site</th><th>New concept</th></tr></thead>
+        <thead><tr><th>Check</th><th>Google / industry standard</th><th>Current site</th></tr></thead>
         <tbody>
-          <tr><td>Largest Contentful Paint<small>When the main image or headline appears</small></td><td>≤ 2,500 ms good<small>over 4,000 ms is "poor"</small></td><td class="bad">5,660 ms<small>main image is a 448 KB JPG</small></td><td class="ok">152 ms<small>local preview; 165 KB WebP, preloaded</small></td></tr>
-          <tr><td>Interaction to Next Paint<small>How fast taps respond</small></td><td>≤ 200 ms good</td><td>Needs real-user data<small>3D carousel and smooth-scroll library add main-thread work</small></td><td>No heavy libraries<small>5 KB of plain JavaScript</small></td></tr>
-          <tr><td>Cumulative Layout Shift<small>Content jumping while loading</small></td><td>≤ 0.1 good</td><td class="ok">0.00</td><td class="ok">0.00</td></tr>
-          <tr><td>Time to First Byte</td><td>≤ 800 ms good</td><td class="ok">18 ms<small>hosting itself is fast</small></td><td class="ok">Same class of hosting</td></tr>
-          <tr><td>Total homepage weight</td><td>Median web page ≈ 2.3 to 2.7 MB<small>HTTP Archive Web Almanac</small></td><td class="bad">24 MB, 93 requests<small>2.7 MB before the visitor even scrolls</small></td><td class="ok">1.1 MB, 35 requests<small>for the entire page, every photo included</small></td></tr>
-          <tr><td>Download time on Google's test network<small>Lighthouse mobile profile, 1.6 Mbps</small></td><td>Aim for under 3 s</td><td class="bad">≈ 14 s for the first screen<small>≈ 2 minutes for the full page</small></td><td class="ok">≈ 2 s for the first screen</td></tr>
+          <tr><td>Largest Contentful Paint<small>When the main image or headline appears</small></td><td>≤ 2,500 ms good<small>over 4,000 ms is "poor"</small></td><td class="bad">5,660 ms<small>main image is a 448 KB JPG</small></td></tr>
+          <tr><td>Interaction to Next Paint<small>How fast taps respond</small></td><td>≤ 200 ms good</td><td>Needs real-user data<small>3D carousel and smooth-scroll library add main-thread work</small></td></tr>
+          <tr><td>Total homepage weight</td><td>Median web page ≈ 2.3 to 2.7 MB<small>HTTP Archive Web Almanac</small></td><td class="bad">24 MB, 93 requests<small>2.7 MB before the visitor even scrolls</small></td></tr>
+          <tr><td>Download time on Google's test network<small>Lighthouse mobile profile, 1.6 Mbps</small></td><td>Aim for under 3 s</td><td class="bad">≈ 14 s for the first screen<small>≈ 2 minutes for the full page</small></td></tr>
         </tbody>
       </table>
     </div>
 
     <h2>Images: JPG and PNG instead of WebP</h2>
-    <p>Every photo is served as a full-size JPG or PNG with no resizing, often five to ten times larger than the space it fills. The new build converts them to WebP and makes a smaller copy for phones, taking the photo set from about 25 MB to 2.2 MB.</p>
+    <p>Every photo is served as a full-size JPG or PNG with no resizing, often five to ten times larger than the space it fills. Together the photos weigh about 25 MB, and phones download the same full-size files as desktops.</p>
     <div class="table-scroll">
       <table>
-        <thead><tr><th>File on the current site</th><th>Format and size</th><th>Problem</th><th>In the new build</th></tr></thead>
+        <thead><tr><th>File on the current site</th><th>Format and size</th><th>Problem</th></tr></thead>
         <tbody>
-          <tr><td>mehendi-ceremony.jpg</td><td>JPG, 6.8 MB, 5184 × 3456 px</td><td>Shown as a small card</td><td class="ok">WebP, 58 KB</td></tr>
-          <tr><td>wedding-stage-1.jpg</td><td>JPG, 4.7 MB, 5760 × 3840 px</td><td>Camera original, never resized</td><td class="ok">WebP, 80 KB</td></tr>
-          <tr><td>exhibitions-public-events.png</td><td>PNG, 3.2 MB</td><td>Photo saved as PNG</td><td class="ok">WebP, 194 KB</td></tr>
-          <tr><td>wedding-stage-2.jpg</td><td>JPG, 3.0 MB</td><td>Never resized</td><td class="ok">WebP, 190 KB</td></tr>
-          <tr><td>about-hero-wedding.png</td><td>PNG, 2.5 MB</td><td>Photo saved as PNG</td><td class="ok">WebP, 165 KB</td></tr>
-          <tr><td>logo.png</td><td>PNG, 176 KB, white background</td><td>White box on dark mode and dark footer</td><td class="ok">Transparent, 20 KB, turns white on dark</td></tr>
-          <tr><td>All images</td><td>Cache-Control: max-age=0</td><td>Browsers re-check every image on every visit</td><td class="ok">Long-lived caching on static hosting</td></tr>
+          <tr><td>mehendi-ceremony.jpg</td><td>JPG, 6.8 MB, 5184 × 3456 px</td><td>Shown as a small card</td></tr>
+          <tr><td>wedding-stage-1.jpg</td><td>JPG, 4.7 MB, 5760 × 3840 px</td><td>Camera original, never resized</td></tr>
+          <tr><td>exhibitions-public-events.png</td><td>PNG, 3.2 MB</td><td>Photo saved as PNG</td></tr>
+          <tr><td>wedding-stage-2.jpg</td><td>JPG, 3.0 MB</td><td>Never resized</td></tr>
+          <tr><td>about-hero-wedding.png</td><td>PNG, 2.5 MB</td><td>Photo saved as PNG</td></tr>
+          <tr><td>logo.png</td><td>PNG, 176 KB, white background</td><td>White box on dark mode and dark footer</td></tr>
+          <tr><td>All images</td><td>Cache-Control: max-age=0</td><td>Browsers re-check every image on every visit</td></tr>
         </tbody>
       </table>
     </div>
 
     <h2>Things a visitor notices straight away</h2>
     <ul class="issues">
-      <li><strong>The logo sits in a white box in dark mode.</strong><span>The logo is a PNG with a white background and never switches to a light version, so dark mode and the dark footer show a white rectangle.</span></li>
+      <li><strong>The logo sits in a white box in dark mode.</strong><span>The logo is a PNG with a white background, so dark mode and the dark footer show a white rectangle around it.</span></li>
       <li><strong>Sparkles glow over the headings.</strong><span>Animated star particles are nearly invisible in light mode but glow in dark mode and sit on top of words in the headline and footer.</span></li>
       <li><strong>Google shows a stock triangle icon, not the logo.</strong><span>The favicon.ico is the default Next.js/Vercel starter icon (a black circle with a white triangle). Google search results and browser tabs show that instead of the Blizzful mark.</span></li>
       <li><strong>Homepage image panels show up empty.</strong><span>The "Selected works" panels render as grey gradients with a big 01 / 02 / 03 and no photo.</span></li>
@@ -90,13 +87,13 @@
       <li><strong>Photos that are not their events.</strong><span>The hero uses a concert confetti shot, party balloons and a Western bride with a bouquet. The palace wedding scenes look AI-generated, and most wedding photos are 736 px wide, the size Pinterest exports. sangeet-night.jpg is the same file as the concert confetti photo.</span></li>
       <li><strong>Counters read "0+" to Google.</strong><span>The 10+ / 200+ / 150+ counters start at 0 and count up with JavaScript, so the HTML that Google and screen readers read says "0+ Years Legacy" and "0+ Events Executed".</span></li>
       <li><strong>The footer credit is cut off.</strong><span>"Designed by Akshay Shah · Crafted with love" runs off the edge and sits under the back-to-top button.</span></li>
-      <li><strong>Spelling of rituals.</strong><span>"God Dhana" should be Gol Dhana (the jaggery and coriander ritual), and "Ghar Parvesh" should be Ghar Pravesh. Families notice this.</span></li>
+      <li><strong>Spelling of rituals.</strong><span>Ritual names such as "God Dhana" and "Ghar Parvesh" are misspelled across the site. Families notice this.</span></li>
     </ul>
 
     <h2>Why it reads as an AI template</h2>
     <p>None of these is wrong on its own, but together they are the pattern people now recognise from AI-generated sites, and they make a premium studio look generic.</p>
     <ul class="issues">
-      <li><strong>Two unrelated colour schemes.</strong><span>Light mode is flat-UI turquoise (#1ABC9C); dark mode switches to indigo and violet on near-black, the most common AI palette. Neither matches the green and blue logo or the "Pink" in the name.</span></li>
+      <li><strong>Two unrelated colour schemes.</strong><span>Light mode is flat-UI turquoise (#1ABC9C); dark mode switches to indigo and violet on near-black, the most common AI palette. Neither matches the logo.</span></li>
       <li><strong>The default AI font stack.</strong><span>Inter, Cormorant Garamond and Great Vibes script, with a script word in italics in every heading ("extraordinary", "speechless", "visual language").</span></li>
       <li><strong>A tiny spaced-out label above every section.</strong><span>NINE MOMENTS, ABOUT US, SELECTED WORKS, CORE SERVICES, BY THE NUMBERS, IN THEIR WORDS, set at 9 to 10 px.</span></li>
       <li><strong>01 / 02 / 03 numbering on everything.</strong><span>Services, disciplines and statistics are all numbered, and the "why us" reasons are lettered A to F, even where nothing happens in order.</span></li>
@@ -109,28 +106,28 @@
     <h2>Google's E-E-A-T: Experience, Expertise, Authoritativeness, Trust</h2>
     <p>Google's quality raters judge service businesses on these four signals. The current site has real strengths (BSE, NSE, Tata Motors and 150+ clients) but hides them behind template content.</p>
     <div class="eeat">
-      <div><h3>Experience</h3><p>No real event stories: no couple, venue, date or guest count. Most photos are stock, Pinterest or AI renders, not first-hand work.</p></div>
+      <div><h3>Experience</h3><p>There are no real event stories on the site, and most photos are stock, Pinterest or AI renders rather than first-hand work.</p></div>
       <div><h3>Expertise</h3><p>The opening paragraph defines what a wedding planner is instead of showing what this team knows. Ritual names are misspelled.</p></div>
-      <div><h3>Authoritativeness</h3><p>Strong client logos sit in a scrolling strip with no case studies, press mentions or link to Google reviews.</p></div>
+      <div><h3>Authoritativeness</h3><p>Big client names appear only as logos in a scrolling strip, with nothing on the site to back them up.</p></div>
       <div><h3>Trust</h3><p>A watermarked third-party photo, a single anonymous testimonial, no team or founder, no full address, and "0+" counters in the page source.</p></div>
     </div>
 
     <h2>Search and sharing basics that are missing</h2>
     <div class="table-scroll">
       <table>
-        <thead><tr><th>Item</th><th>Why it matters</th><th>Current site</th><th>New concept</th></tr></thead>
+        <thead><tr><th>Item</th><th>Why it matters</th><th>Current site</th></tr></thead>
         <tbody>
-          <tr><td>Open Graph image and tags</td><td>The preview card when the link is shared in a chat, on Instagram or on LinkedIn</td><td class="bad">Missing</td><td class="ok">Added</td></tr>
-          <tr><td>Structured data (schema.org LocalBusiness)</td><td>Helps Google show phone, hours and location</td><td class="bad">Missing</td><td class="ok">Added</td></tr>
-          <tr><td>robots.txt and sitemap.xml</td><td>Tells Google which pages exist</td><td class="bad">Both return 404</td><td>Added when the site goes live</td></tr>
-          <tr><td>Favicon</td><td>Shown in Google results and browser tabs</td><td class="bad">Stock Next.js triangle</td><td class="ok">Blizzful mark</td></tr>
-          <tr><td>Text contrast (WCAG 2.2 AA needs 4.5 : 1)</td><td>Readability, accessibility and older family members</td><td class="bad">2.4 : 1 labels, 3.2 : 1 body on tinted sections, 4.45 : 1 main body</td><td class="ok">5 : 1 to 17 : 1</td></tr>
-          <tr><td>Reduced-motion support</td><td>Respects the phone's "reduce motion" setting</td><td>Sparkles, carousel and counters keep animating</td><td class="ok">All motion switches off</td></tr>
+          <tr><td>Open Graph image and tags</td><td>The preview card when the link is shared in a chat, on Instagram or on LinkedIn</td><td class="bad">Missing</td></tr>
+          <tr><td>Structured data (schema.org LocalBusiness)</td><td>Helps Google show phone, hours and location</td><td class="bad">Missing</td></tr>
+          <tr><td>robots.txt and sitemap.xml</td><td>Tells Google which pages exist</td><td class="bad">Both return 404</td></tr>
+          <tr><td>Favicon</td><td>Shown in Google results and browser tabs</td><td class="bad">Stock Next.js triangle</td></tr>
+          <tr><td>Text contrast (WCAG 2.2 AA needs 4.5 : 1)</td><td>Readability, accessibility and older family members</td><td class="bad">2.4 : 1 labels, 3.2 : 1 body on tinted sections, 4.45 : 1 main body</td></tr>
+          <tr><td>Reduced-motion support</td><td>Respects the phone's "reduce motion" setting</td><td class="bad">Sparkles, carousel and counters keep animating</td></tr>
         </tbody>
       </table>
     </div>
 
-    <p class="note">How this was measured: the current site was loaded in Chrome on 7 December 2026 (first visit, desktop, fast broadband), with weights from the browser's network log and contrast computed from the rendered colours. Download times use Lighthouse's standard mobile profile (1.6 Mbps). For Google's official lab scores, run both sites through pagespeed.web.dev; the new concept should be measured once it is on its final hosting.</p>
+    <p class="note">How this was measured: the current site was loaded in Chrome on 7 December 2026 (first visit, desktop, fast broadband), with weights from the browser's network log and contrast computed from the rendered colours. Download times use Lighthouse's standard mobile profile (1.6 Mbps). For Google's official lab scores, run the site through pagespeed.web.dev.</p>
   </main>
 </body>
 </html>
